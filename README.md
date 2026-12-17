@@ -148,7 +148,7 @@ xvfb-run -a .venv/bin/python corpus/harvest.py artifacts   # headed Chrome: Clou
 .venv/bin/python corpus/evaluate.py --split holdout
 ```
 
-Fetched pages land in `corpus/data/` (gitignored); new decks join the `holdout` split.
+Fetched pages land in `corpus/data/<sha1>.html` (gitignored); new decks join the `holdout` split.
 
 ## Development
 

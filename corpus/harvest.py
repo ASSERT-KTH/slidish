@@ -85,7 +85,8 @@ def _add(doc_id: str, label: str, source: str, url: str, group: str, html: str) 
     if sha in known() or repo_counts().get(group, 0) >= CAP:
         return False
     DATA.mkdir(exist_ok=True)
-    (DATA / f"{doc_id}.html").write_text(html, encoding="utf-8")
+    # named by content hash: ids can exceed the 143-byte file-name limit of encrypted homes
+    (DATA / f"{sha}.html").write_text(html, encoding="utf-8")
     if not MANIFEST.exists():
         MANIFEST.write_text("id\tlabel\tsource\tsplit\tsha1\tgroup\turl\n")
     split = SPLIT

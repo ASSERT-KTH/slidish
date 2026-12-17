@@ -26,12 +26,12 @@ def load(split: str) -> list[tuple[str, str, set[str]]]:
     rows = []
     entries = [ln.split("\t") for ln in (ROOT / "manifest.tsv").read_text().splitlines()[1:]]
     seen_groups = {e[5] for e in entries if e[3] == "discovery"}
-    for doc_id, label, source, sp, _sha, group, _url in entries:
+    for _id, label, source, sp, sha, group, _url in entries:
         if split != "all" and sp != split:
             continue
         if split == "holdout" and group in seen_groups:
             continue
-        path = ROOT / "data" / f"{doc_id}.html"
+        path = ROOT / "data" / f"{sha}.html"
         if not path.exists():
             continue
         fired = {f.rule for f in detect(path.read_text(encoding="utf-8"))}
