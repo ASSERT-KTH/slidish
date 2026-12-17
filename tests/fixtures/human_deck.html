@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Garbage collection in practice</title>
+<style>
+body { font-family: Georgia, serif; background: #fffdf5; color: #222; }
+.slide { width: 960px; height: 540px; margin: 20px auto; padding: 40px; border: 1px solid #ccc; }
+h1 { font-size: 48px; }
+h2 { font-size: 36px; border-bottom: 2px solid #900; }
+pre { background: #eee; padding: 10px; }
+</style>
+</head>
+<body>
+<div class="slide"><h1>Garbage collection in practice</h1><p>Lund, March 2019</p></div>
+<div class="slide"><h2>Mark and sweep pauses the world</h2><pre>gc();</pre></div>
+<div class="slide"><h2>Generational GC cut our pauses from 80 ms to 9 ms</h2><img src="pauses.png"></div>
+</body>
+</html>

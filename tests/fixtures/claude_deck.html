@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scaling Our Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #0f172a; --muted: #64748b; --accent: #6366f1; --line: #e2e8f0; --paper: #f8fafc; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: var(--ink); }
+.slide { display: none; padding: 64px; }
+.slide.active { display: flex; flex-direction: column; }
+.eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: 0.12em; color: #6366f1; }
+h1 { font-size: clamp(32px, 5vw, 64px); font-weight: 800; letter-spacing: -0.02em; }
+.num { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+h2 { font-size: clamp(24px, 3vw, 40px); }
+p { font-size: clamp(16px, 1.6vw, 22px); }
+.lead { font-size: clamp(18px, 2vw, 26px); }
+.title-grad { background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: rgba(255,255,255,0.06); border-radius: 16px; padding: 24px; backdrop-filter: blur(12px); box-shadow: 0 20px 40px rgba(0,0,0,0.25); border-left: 4px solid #10b981; }
+.panel { box-shadow: 0 10px 30px rgba(0,0,0,0.2); background: linear-gradient(135deg, #1e293b, #334155); }
+.chip { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #f59e0b; }
+.stat { font-size: 64px; font-weight: 800; }
+.progress { position: fixed; bottom: 0; height: 4px; background: #ef4444; }
+</style>
+</head>
+<body>
+<div class="progress"></div>
+<section class="slide active">
+  <div class="eyebrow">Q3 Review</div>
+  <h1 class="title-grad">Scaling Our Platform</h1>
+  <span class="chip">Engineering</span>
+</section>
+<section class="slide">
+  <div class="eyebrow">Context</div>
+  <h2>The Problem</h2>
+  <div class="grid">
+    <div class="card"><span class="num">1</span>🚀 Growth outpaced capacity</div>
+    <div class="card">⚡ Latency doubled</div>
+    <div class="card">💰 Costs rose</div>
+  </div>
+</section>
+<section class="slide">
+  <h2>By the numbers</h2>
+  <div class="stat">3x</div><div class="stat">42%</div>
+  <p>🎯 Our target for next quarter</p>
+</section>
+<section class="slide">
+  <h2>Key Takeaways</h2>
+  <p class="lead">Use ← → arrow keys to navigate</p>
+</section>
+</body>
+</html>
