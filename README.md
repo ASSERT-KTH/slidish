@@ -8,10 +8,10 @@ accent, big-number stat callouts. `slidish` finds these tells in an HTML deck an
 do instead, so the report can be handed back to Claude as design feedback. It is the slide
 counterpart of [llmism](https://github.com/ASSERT-KTH/llmism), which does the same for prose.
 
-## Install (local prototype)
+## Install
 
 ```sh
-uv venv .venv && uv pip install -p .venv -e ".[dev]"
+uv tool install git+https://github.com/ASSERT-KTH/slidish
 ```
 
 No runtime dependencies (Python >= 3.11, stdlib only).
@@ -98,8 +98,8 @@ human column is the rate to read. `accent-edge` and `emoji-icons` are the weakes
 4% of human decks).
 
 `>= k rules` is the deck-level verdict: the share of decks on which at least k distinct rules
-fire. On the holdout split, two or more rules fire on 74% of Claude decks and on none of the 335
-human decks. A single finding is a design note, not proof of authorship.
+fire. On the holdout split, two or more rules fire on 74% of Claude decks and on 1 of the 335
+human decks (0.3%); three or more on 67% and on none. A single finding is a design note, not proof of authorship.
 
 ## Corpus and method
 
@@ -153,6 +153,7 @@ Fetched pages land in `corpus/data/<sha1>.html` (gitignored); new decks join the
 ## Development
 
 ```sh
+uv venv .venv && uv pip install -p .venv -e ".[dev]"
 .venv/bin/pytest --cov=slidish
 .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy
 ```
